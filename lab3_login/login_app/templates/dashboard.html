@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<!-- Шаблон личного кабинета; {{ user }} подставляет имя вошедшего пользователя -->
+<head>
+  <meta charset="UTF-8">
+  <title>Личный кабинет — TPO Demo</title>
+  <!-- Стили страницы -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; background: #2b3a4f; color: #fff; padding: 12px 24px; }
+    header a { color: #fff; background: #c62828; padding: 6px 14px; border-radius: 6px; text-decoration: none; }
+    main { padding: 24px; }
+  </style>
+</head>
+<body>
+<!-- Шапка: приветствие и кнопка выхода -->
+<header>
+  <span id="welcome">Здравствуйте, {{ user }}!</span>
+  <!-- Кнопка Logout: по её появлению автотест проверяет успешный вход -->
+  <a id="logout" href="/logout">Logout</a>
+</header>
+<!-- Основное содержимое кабинета -->
+<main>
+  <h2>Личный кабинет</h2>
+  <p>Вы успешно вошли в систему.</p>
+</main>
+</body>
+</html>
