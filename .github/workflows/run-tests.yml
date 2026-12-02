@@ -1,0 +1,50 @@
+name: Run autotests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    name: pytest (Ubuntu, Python 3.12)
+    runs-on: ubuntu-latest          # ОС раннера
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Unit tests (LR6)
+        run: pytest lab6_unit -v --junitxml=reports/unit.xml
+
+      - name: API tests (LR5)
+        run: pytest lab5_api -v --junitxml=reports/api.xml
+
+      - name: UI tests Selenium + Chrome headless (LR3, LR4)
+        env:
+          HEADLESS: "1"
+        run: pytest lab3_login lab4_contact_form -v --junitxml=reports/ui.xml
+
+      - name: Upload reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            reports/
+            lab3_login/screenshots/
+            lab4_contact_form/screenshots/
