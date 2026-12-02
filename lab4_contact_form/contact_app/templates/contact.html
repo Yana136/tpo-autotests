@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<!-- Шаблон Flask (Jinja2): {{ }} и {% %} заполняются сервером -->
+<head>
+  <meta charset="UTF-8">
+  <title>Обратная связь — TPO Demo</title>
+  <!-- Стили формы -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f4f8; display: flex; justify-content: center; padding: 30px 0; }
+    .form-card { width: 440px; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.1); }
+    h2 { margin-top: 0; color: #2b3a4f; }
+    label { display: block; font-size: 13px; color: #444; margin-top: 12px; }
+    input[type=text], input[type=email], select, textarea { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 4px; border: 1px solid #c9d1dc; border-radius: 6px; font-size: 14px; }
+    textarea { height: 90px; resize: vertical; }
+    .error { color: #c62828; font-size: 12px; margin-top: 3px; }
+    .agree { display: flex; gap: 6px; align-items: center; margin-top: 14px; font-size: 13px; }
+    button { width: 100%; margin-top: 18px; padding: 10px; border: none; border-radius: 6px; background: #2e7d32; color: #fff; font-size: 15px; cursor: pointer; }
+    #success { background: #e8f5e9; color: #1b5e20; padding: 12px; border-radius: 6px; margin-bottom: 12px; }
+    .req { color: #c62828; }
+  </style>
+</head>
+<body>
+<!-- Карточка формы -->
+<div class="form-card">
+  <h2>Форма обратной связи</h2>
+  <!-- Сообщение об успешной отправке (id=success проверяет позитивный автотест) -->
+  {% if success %}<div id="success" role="status">{{ success }}</div>{% endif %}
+  <!-- Форма отправляется на /contact; novalidate отключает проверку браузера — проверяет сервер -->
+  <form id="contact-form" method="post" action="/contact" novalidate>
+    <!-- Имя (обязательное); под полем — ошибка с id=name-error -->
+    <label for="name">Имя <span class="req">*</span></label>
+    <input type="text" id="name" name="name" value="{{ form.get('name', '') }}">
+    {% if errors.name %}<div class="error" id="name-error">{{ errors.name }}</div>{% endif %}
+
+    <!-- Email (обязательное) -->
+    <label for="email">Email <span class="req">*</span></label>
+    <input type="email" id="email" name="email" value="{{ form.get('email', '') }}">
+    {% if errors.email %}<div class="error" id="email-error">{{ errors.email }}</div>{% endif %}
+
+    <!-- Телефон (необязательное) -->
+    <label for="phone">Телефон</label>
+    <input type="text" id="phone" name="phone" value="{{ form.get('phone', '') }}" placeholder="+79991234567">
+    {% if errors.phone %}<div class="error" id="phone-error">{{ errors.phone }}</div>{% endif %}
+
+    <!-- Тема — выпадающий список из TOPICS -->
+    <label for="topic">Тема обращения <span class="req">*</span></label>
+    <select id="topic" name="topic">
+      <option value="">— выберите —</option>
+      {% for t in topics %}<option value="{{ t }}" {% if form.get('topic') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select>
+    {% if errors.topic %}<div class="error" id="topic-error">{{ errors.topic }}</div>{% endif %}
+
+    <!-- Сообщение (обязательное) -->
+    <label for="message">Сообщение <span class="req">*</span></label>
+    <textarea id="message" name="message">{{ form.get('message', '') }}</textarea>
+    {% if errors.message %}<div class="error" id="message-error">{{ errors.message }}</div>{% endif %}
+
+    <!-- Флажок согласия на обработку данных (обязательный) -->
+    <div class="agree"><input type="checkbox" id="agree" name="agree" {% if form.get('agree') %}checked{% endif %}>
+      <label for="agree" style="margin:0">Согласен(на) на обработку персональных данных <span class="req">*</span></label></div>
+    {% if errors.agree %}<div class="error" id="agree-error">{{ errors.agree }}</div>{% endif %}
+
+    <!-- Кнопка отправки (id=submit-btn) -->
+    <button type="submit" id="submit-btn">Отправить</button>
+  </form>
+</div>
+</body>
+</html>
