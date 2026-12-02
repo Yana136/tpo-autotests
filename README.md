@@ -17,5 +17,3 @@ pytest -v
 ```
 
 CI: `.github/workflows/run-tests.yml` — тесты запускаются на каждый push в `main`.
-# tpo-autotests
-Автотесты ЛР по тестированию ПО (Selenium, API, unit) с GitHub Actions
