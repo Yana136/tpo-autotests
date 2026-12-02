@@ -1,0 +1,5 @@
+pytest>=8.0
+requests>=2.31
+selenium>=4.20
+webdriver-manager>=4.0
+flask>=3.0
